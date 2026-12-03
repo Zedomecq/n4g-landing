@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Never For Get (N4G) — Proteção Veicular Passiva</title>
+    <meta
+      name="description"
+      content="Sistema inteligente de proteção veicular passiva contra esquecimento e hipertermia de crianças, dependentes e pets."
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "azul-n4g": "#00112C",
+              "azul-card": "#071D3F",
+              "dourado-n4g": "#F0B04D",
+              "verde-ativo": "#2EC4B6",
+              "texto-claro": "#F4F7FB",
+              "texto-suave": "#B8C4D6",
+            },
+            fontFamily: {
+              sans: ['"Segoe UI"', "system-ui", "-apple-system", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+  <body
+    class="bg-azul-n4g text-texto-claro font-sans leading-relaxed antialiased selection:bg-dourado-n4g selection:text-azul-n4g"
+  >
+    <header class="border-b border-dourado-n4g/15 py-14 sm:py-16 text-center">
+      <div class="max-w-[1020px] mx-auto px-6">
+        <div
+          class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center"
+        >
+          <figure class="lg:col-span-5 flex justify-center lg:justify-start">
+            <div
+              class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-dourado-n4g/40 shadow-[0_20px_50px_rgba(0,0,0,0.45)] max-w-[320px] w-full flex items-center justify-center"
+            >
+              <img
+                src="assets/logo.jpg"
+                alt="Escudo azul-marinho e dourado com ícone de assento veicular e a sigla N4G - Never For Get"
+                class="w-full h-auto object-contain block"
+                width="300"
+                height="300"
+              />
+            </div>
+          </figure>
+          <div class="lg:col-span-7 text-center lg:text-left">
+            <p
+              class="inline-block bg-dourado-n4g/10 text-dourado-n4g border border-dourado-n4g/35 px-4 py-1.5 rounded-full text-[0.85rem] font-semibold tracking-wider mb-5"
+              role="doc-subtitle"
+            >
+              SEGURANÇA VEICULAR PASSIVA &bull; PROJETO N4G
+            </p>
+
+            <h1
+              class="text-3xl sm:text-[2.75rem] font-extrabold text-white tracking-tight leading-tight mb-4"
+            >
+              Never For Get <span class="text-dourado-n4g">(N4G)</span>
+            </h1>
+
+            <p
+              class="text-base sm:text-[1.15rem] text-texto-suave max-w-[600px] mx-auto lg:mx-0 mb-8"
+            >
+              Proteção inteligente e automática contra o esquecimento e a
+              hipertermia de crianças, dependentes e animais de estimação no
+              interior de veículos.
+            </p>
+            <nav
+              aria-label="Download do aplicativo"
+              class="flex flex-col md:flex-row items-center justify-center gap-6 max-w-[760px] mx-auto"
+            >
+              <div class="flex flex-col items-center md:items-start gap-2.5">
+                <a
+                  id="link-download-apk"
+                  href="https://github.com/Zedomecq/n4g-landing/releases/download/v1.0.0/app-release.apk"
+                  download
+                  class="btn-download w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-dourado-n4g text-azul-n4g font-extrabold text-base sm:text-[1.1rem] px-6 py-4 sm:px-8 sm:py-[18px] rounded-[14px] no-underline"
+                >
+                  <span aria-hidden="true">&#11015;</span>
+                  <span>Baixar Aplicativo para Android (APK)</span>
+                </a>
+                <small
+                  class="text-sm text-texto-suave text-center md:text-left"
+                >
+                  Versão de Avaliação &bull; Android 8.0 ou superior &bull;
+                  Gratuito para testes
+                </small>
+              </div>
+              <aside
+                aria-label="Download rápido por QR Code"
+                class="flex items-center gap-3.5 bg-azul-card/90 border border-dourado-n4g/30 rounded-2xl p-3.5 text-left"
+              >
+                <div class="bg-white p-2 rounded-xl shrink-0">
+                  <img
+                    id="qr-apk-img"
+                    src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                    alt="QR Code para baixar diretamente o instalador APK do Never For Get no smartphone"
+                    width="84"
+                    height="84"
+                    class="w-[84px] h-[84px] block"
+                  />
+                </div>
+                <div class="max-w-[165px]">
+                  <strong
+                    class="block text-dourado-n4g text-xs uppercase tracking-wider mb-1"
+                    >Acesso Rápido</strong
+                  >
+                  <span class="block text-texto-suave text-xs leading-snug">
+                    Aponte a câmera do celular para baixar o APK direto no
+                    aparelho.
+                  </span>
+                </div>
+              </aside>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main
+      id="conteudo-principal"
+      tabindex="-1"
+      class="max-w-[1020px] mx-auto px-6 focus:outline-none"
+    >
+      <section aria-labelledby="titulo-problema" class="py-14">
+        <div
+          class="alerta-contexto border border-dourado-n4g/30 rounded-[20px] px-5 py-7 sm:p-9 text-center"
+        >
+          <h2
+            id="titulo-problema"
+            class="text-dourado-n4g text-2xl font-bold mb-3"
+          >
+            Por que o N4G existe?
+          </h2>
+          <p
+            class="text-texto-claro max-w-[760px] mx-auto text-base sm:text-[1.02rem] mb-8"
+          >
+            Mudanças bruscas na rotina diária podem levar qualquer condutor a um
+            lapso de memória momentâneo. Em poucos minutos, o interior de um
+            veículo estacionado atinge temperaturas críticas, colocando vidas
+            vulneráveis em risco severo. O
+            <strong class="text-white font-semibold">Never For Get</strong>
+            atua de forma passiva, sem depender de acionamento manual, para
+            garantir que ninguém seja deixado para trás.
+          </p>
+          <ul
+            class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-[820px] mx-auto list-none p-0 m-0"
+            aria-label="Indicadores técnicos e de risco térmico"
+          >
+            <li
+              class="bg-azul-n4g/80 border border-dourado-n4g/25 rounded-2xl p-5"
+            >
+              <strong
+                class="block text-2xl sm:text-3xl font-extrabold text-dourado-n4g mb-1"
+                >+16 &deg;C</strong
+              >
+              <span class="block text-white font-semibold text-sm mb-1"
+                >em apenas 15 minutos</span
+              >
+              <p class="text-texto-suave text-xs leading-relaxed">
+                Velocidade de aquecimento da cabine fechada sob o sol, atingindo
+                limiar crítico (&gt; 37,5 &deg;C) rapidamente.
+              </p>
+            </li>
+
+            <li
+              class="bg-azul-n4g/80 border border-verde-ativo/30 rounded-2xl p-5"
+            >
+              <strong
+                class="block text-2xl sm:text-3xl font-extrabold text-verde-ativo mb-1"
+                >30 a 250 cm</strong
+              >
+              <span class="block text-white font-semibold text-sm mb-1"
+                >raio calibrado de cabine</span
+              >
+              <p class="text-texto-suave text-xs leading-relaxed">
+                Filtro espacial que monitora exclusivamente o habitáculo
+                interno, eliminando falsos alertas externos.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section
+        aria-labelledby="titulo-ecossistema-visual"
+        class="py-14 border-t border-white/5"
+      >
+        <header class="text-center mb-10">
+          <p
+            class="text-verde-ativo text-xs font-bold uppercase tracking-widest mb-2"
+          >
+            Arquitetura Integrada
+          </p>
+          <h2
+            id="titulo-ecossistema-visual"
+            class="text-2xl sm:text-[1.75rem] font-bold text-white mb-3"
+          >
+            Módulo Embarcado &amp; Aplicativo Móvel
+          </h2>
+          <p class="text-texto-suave max-w-[680px] mx-auto text-base">
+            Conheça os componentes físicos do protótipo N4G e as telas
+            principais do aplicativo Android que acompanham o motorista em tempo
+            real.
+          </p>
+        </header>
+        <article
+          aria-labelledby="titulo-hardware"
+          class="bg-azul-card border border-white/10 rounded-2xl p-6 sm:p-8 mb-8"
+        >
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+            <figure class="lg:col-span-5">
+              <img
+                src="assets/hardware.jpg"
+                alt="Placa do protótipo N4G com microcontrolador ESP32, radar 24GHz HLK-LD2410C, sensor térmico DHT22 e visor exibindo o escudo N4G Never For Get"
+                class="w-full h-auto rounded-xl border border-dourado-n4g/30 shadow-lg object-cover"
+              />
+              <figcaption class="text-xs text-texto-suave mt-2.5 text-center">
+                Protótipo funcional do Módulo Sensor N4G com identidade visual
+                embarcada no display.
+              </figcaption>
+            </figure>
+
+            <div class="lg:col-span-7 space-y-4">
+              <span
+                class="inline-block bg-verde-ativo/15 text-verde-ativo text-xs font-bold px-3 py-1 rounded-full"
+              >
+                HARDWARE NÃO INVASIVO &bull; SEM CORTE DE FIOS
+              </span>
+              <h3
+                id="titulo-hardware"
+                class="text-xl sm:text-2xl font-bold text-white"
+              >
+                Sensoriamento de Precisão dentro da Cabine
+              </h3>
+              <p class="text-texto-suave text-sm sm:text-base">
+                Instalado de forma limpa sem alterar a elétrica original do
+                automóvel, o módulo combina detecção de micro-movimentos e
+                monitoramento térmico contínuo:
+              </p>
+
+              <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+                <div
+                  class="bg-azul-n4g/70 border border-white/10 rounded-xl p-3.5"
+                >
+                  <dt class="text-dourado-n4g font-bold text-sm">
+                    Radar 24GHz (HLK-LD2410C)
+                  </dt>
+                  <dd class="text-texto-suave text-xs mt-1">
+                    Capta movimentos amplos de bebês ou pets.
+                  </dd>
+                </div>
+
+                <div
+                  class="bg-azul-n4g/70 border border-white/10 rounded-xl p-3.5"
+                >
+                  <dt class="text-dourado-n4g font-bold text-sm">
+                    Sensor Térmico (DHT22)
+                  </dt>
+                  <dd class="text-texto-suave text-xs mt-1">
+                    Gatilho de borda crítico acima de 37,5 &deg;C para disparo
+                    imediato de emergência.
+                  </dd>
+                </div>
+
+                <div
+                  class="bg-azul-n4g/70 border border-white/10 rounded-xl p-3.5"
+                >
+                  <dt class="text-dourado-n4g font-bold text-sm">
+                    ESP32 + Bluetooth
+                  </dt>
+                  <dd class="text-texto-suave text-xs mt-1">
+                    Comunicação contínua com pareamento automático ao
+                    smartphone.
+                  </dd>
+                </div>
+
+                <div
+                  class="bg-azul-n4g/70 border border-white/10 rounded-xl p-3.5"
+                >
+                  <dt class="text-dourado-n4g font-bold text-sm">
+                    Buffer &ldquo;Caixa-Preta&rdquo; (100 logs)
+                  </dt>
+                  <dd class="text-texto-suave text-xs mt-1">
+                    Armazena até 2 minutos de telemetria offline e sincroniza ao
+                    reconectar.
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </article>
+        <div>
+          <h3
+            class="text-lg font-bold text-white mb-5 text-center sm:text-left"
+          >
+            Interface do Aplicativo Android (Flutter)
+          </h3>
+
+          <ul
+            class="grid grid-cols-1 lg:grid-cols-3 gap-6 list-none p-0 m-0 items-stretch"
+          >
+            <li
+              class="bg-azul-card border border-white/10 rounded-2xl p-5 flex flex-col justify-between transition-colors duration-300 hover:border-verde-ativo/40"
+            >
+              <figure
+                aria-label="Tela do Painel N4G exibindo conexão Bluetooth Low Energy ativa com a placa ESP32_Radar"
+                class="mb-4"
+              >
+                <div
+                  class="relative mx-auto max-w-[320px] overflow-hidden rounded-[24px] border border-white/15 bg-[#F8FAFC] text-left text-slate-900 shadow-[0_16px_36px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_45px_rgba(46,196,182,0.2)]"
+                >
+                  <div
+                    class="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-2.5"
+                  >
+                    <span
+                      class="text-sm font-extrabold tracking-tight text-azul-n4g"
+                      >Painel N4G</span
+                    >
+                    <span
+                      aria-hidden="true"
+                      class="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800"
+                    >
+                      <span class="relative flex h-1.5 w-1.5">
+                        <span
+                          class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75"
+                        ></span>
+                        <span
+                          class="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-600"
+                        ></span>
+                      </span>
+                      BLE Ativo
+                    </span>
+                  </div>
+                  <div class="space-y-3.5 p-4">
+                    <div>
+                      <p
+                        class="text-sm font-extrabold text-azul-n4g leading-tight"
+                      >
+                        Olá, Gabriel Dourado!
+                      </p>
+                      <p class="text-[10.5px] text-slate-500">
+                        Monitoramento passivo de segurança veicular
+                      </p>
+                    </div>
+                    <div
+                      class="rounded-2xl bg-gradient-to-br from-azul-n4g to-[#0A2540] p-4 text-white shadow-md border border-verde-ativo/40"
+                    >
+                      <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                          <div
+                            aria-hidden="true"
+                            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-verde-ativo/20 text-verde-ativo"
+                          >
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2.2"
+                              class="h-5 w-5"
+                            >
+                              <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M6.5 6.5l11 11L12 23V1l5.5 5.5-11 11"
+                              />
+                            </svg>
+                          </div>
+                          <div>
+                            <p
+                              class="text-xs font-extrabold tracking-wide text-verde-ativo"
+                            >
+                              MONITORAMENTO ATIVO
+                            </p>
+                            <p class="text-[10.5px] text-texto-claro/90 mt-0.5">
+                              Conectado a <strong>ESP32_Radar</strong>
+                            </p>
+                          </div>
+                        </div>
+                        <span
+                          aria-hidden="true"
+                          class="text-sm font-bold text-verde-ativo"
+                          >&#10003;</span
+                        >
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                      <div
+                        class="rounded-xl border border-slate-200 bg-white p-3"
+                      >
+                        <p class="text-[10px] font-medium text-slate-400">
+                          Veículo
+                        </p>
+                        <p class="text-xs font-extrabold text-azul-n4g mt-0.5">
+                          Gol
+                        </p>
+                        <p class="text-[10px] text-slate-500">Placa: SDA2193</p>
+                      </div>
+                      <div
+                        class="rounded-xl border border-slate-200 bg-white p-3"
+                      >
+                        <p class="text-[10px] font-medium text-slate-400">
+                          Dependentes
+                        </p>
+                        <p class="text-xs font-extrabold text-azul-n4g mt-0.5">
+                          1 cadastrado(a)
+                        </p>
+                        <p class="text-[10px] text-slate-500">Proteção ativa</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </figure>
+
+              <div>
+                <h4 class="text-dourado-n4g font-bold text-base mb-1">
+                  1. Painel &amp; Conexão BLE
+                </h4>
+                <p class="text-texto-suave text-xs leading-relaxed">
+                  Pareamento automático em segundo plano com o módulo
+                  <strong class="text-white font-medium">ESP32_Radar</strong>,
+                  mantendo o card de controle acessível mesmo offline.
+                </p>
+              </div>
+            </li>
+            <li
+              class="bg-azul-card border border-white/10 rounded-2xl p-5 flex flex-col justify-between transition-colors duration-300 hover:border-dourado-n4g/40"
+            >
+              <figure
+                aria-label="Simulação de notificação push de emergência do aplicativo Never For Get no smartphone"
+                class="my-auto py-4"
+              >
+                <div
+                  class="relative mx-auto max-w-[340px] rounded-[24px] border border-white/15 bg-[#121926]/90 p-4 text-left shadow-[0_18px_40px_rgba(0,0,0,0.55)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_45px_rgba(240,176,77,0.2)]"
+                >
+                  <div
+                    aria-hidden="true"
+                    class="pointer-events-none absolute inset-x-6 top-0 h-[1px] bg-gradient-to-r from-transparent via-dourado-n4g/70 to-transparent"
+                  ></div>
+
+                  <div class="flex items-start gap-3">
+                    <div class="relative shrink-0">
+                      <div
+                        class="flex h-10 w-10 items-center justify-center rounded-2xl border border-dourado-n4g/40 bg-gradient-to-br from-red-600/30 via-azul-n4g to-azul-card"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          class="h-5 w-5 text-dourado-n4g"
+                        >
+                          <path
+                            d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                          <path
+                            d="M12 8V12.5"
+                            stroke="#EF4444"
+                            stroke-width="2.4"
+                            stroke-linecap="round"
+                          />
+                          <circle cx="12" cy="16" r="1.2" fill="#EF4444" />
+                        </svg>
+                      </div>
+                      <span
+                        aria-hidden="true"
+                        class="absolute -right-1 -top-1 flex h-3 w-3"
+                      >
+                        <span
+                          class="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-75"
+                        ></span>
+                        <span
+                          class="relative inline-flex h-3 w-3 rounded-full border-2 border-[#121926] bg-red-500"
+                        ></span>
+                      </span>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                      <div
+                        class="flex items-center justify-between gap-2 text-xs text-texto-suave"
+                      >
+                        <span
+                          class="font-semibold tracking-tight text-dourado-n4g"
+                          >never4get</span
+                        >
+                        <div class="flex items-center gap-1.5">
+                          <time
+                            datetime="17:57"
+                            class="text-[10.5px] text-texto-suave/80"
+                            >17:57</time
+                          >
+                          <span
+                            aria-hidden="true"
+                            class="inline-flex h-4 w-4 items-center justify-center rounded-full bg-white/10 text-[9px] text-texto-claro"
+                            >&#9652;</span
+                          >
+                        </div>
+                      </div>
+
+                      <p
+                        class="mt-1 text-xs font-extrabold tracking-wide text-white"
+                      >
+                        N4G ALERTA DE EMERGÊNCIA!
+                      </p>
+                      <p
+                        class="mt-0.5 text-xs leading-snug text-texto-claro/90"
+                      >
+                        Você se afastou do veículo mas o sensor acusa presença
+                        no banco traseiro!
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </figure>
+
+              <div>
+                <h4 class="text-dourado-n4g font-bold text-base mb-1">
+                  2. Alerta Crítico Escalonado
+                </h4>
+                <p class="text-texto-suave text-xs leading-relaxed">
+                  Notificação sonora e visual prioritária disparada
+                  imediatamente ao detectar afastamento do condutor ou calor
+                  crítico.
+                </p>
+              </div>
+            </li>
+            <li
+              class="bg-azul-card border border-white/10 rounded-2xl p-5 flex flex-col justify-between transition-colors duration-300 hover:border-red-500/40"
+            >
+              <figure
+                aria-label="Tela de Ocorrências e Alertas do Painel N4G exibindo registros sincronizados com temperaturas críticas de 37.5 e 38.2 graus Celsius"
+                class="mb-4"
+              >
+                <div
+                  class="relative mx-auto max-w-[320px] overflow-hidden rounded-[24px] border border-white/15 bg-[#F8FAFC] text-left text-slate-900 shadow-[0_16px_36px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_45px_rgba(239,68,68,0.2)]"
+                >
+                  <div
+                    class="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-2.5"
+                  >
+                    <span
+                      class="text-sm font-extrabold tracking-tight text-azul-n4g"
+                      >Ocorrências e Alertas</span
+                    >
+                    <span
+                      aria-hidden="true"
+                      class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600"
+                    >
+                      Buffer Sinc.
+                    </span>
+                  </div>
+                  <div class="p-4">
+                    <ol class="space-y-2.5 list-none p-0 m-0">
+                      <li
+                        class="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50/95 p-2.5 transition-transform duration-200 hover:scale-[1.02]"
+                      >
+                        <span
+                          aria-hidden="true"
+                          class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-red-600 text-[9px] font-bold text-white"
+                          >&times;</span
+                        >
+                        <div class="min-w-0 flex-1">
+                          <p
+                            class="text-[11px] font-extrabold text-red-700 leading-tight"
+                          >
+                            Desconexão com Presença Detectada!
+                          </p>
+                          <p
+                            class="mt-0.5 text-[10px] leading-snug text-slate-700"
+                          >
+                            Registrada em
+                            <time datetime="2026-03-15T17:39"
+                              >15/03/2026 às 17:39</time
+                            >. Temp.: <strong>38.2&deg;C</strong>.
+                          </p>
+                        </div>
+                      </li>
+
+                      <li
+                        class="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50/95 p-2.5 transition-transform duration-200 hover:scale-[1.02]"
+                      >
+                        <span
+                          aria-hidden="true"
+                          class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-red-600 text-[9px] font-bold text-white"
+                          >&times;</span
+                        >
+                        <div class="min-w-0 flex-1">
+                          <p
+                            class="text-[11px] font-extrabold text-red-700 leading-tight"
+                          >
+                            TEMPERATURA CRÍTICA
+                          </p>
+                          <p
+                            class="mt-0.5 text-[10px] leading-snug text-slate-700"
+                          >
+                            Registrada em
+                            <time datetime="2026-12-01T10:24"
+                              >01/12/2026 às 10:24</time
+                            >. Temp.: <strong>38.2&deg;C</strong>.
+                          </p>
+                        </div>
+                      </li>
+
+                      <li
+                        class="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50/95 p-2.5 transition-transform duration-200 hover:scale-[1.02]"
+                      >
+                        <span
+                          aria-hidden="true"
+                          class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-red-600 text-[9px] font-bold text-white"
+                          >&times;</span
+                        >
+                        <div class="min-w-0 flex-1">
+                          <p
+                            class="text-[11px] font-extrabold text-red-700 leading-tight"
+                          >
+                            TEMPERATURA CRÍTICA
+                          </p>
+                          <p
+                            class="mt-0.5 text-[10px] leading-snug text-slate-700"
+                          >
+                            Registrada em
+                            <time datetime="2026-10-04T13:41"
+                              >04/10/2026 às 13:41</time
+                            >. Temp.: <strong>37.5&deg;C</strong>.
+                          </p>
+                        </div>
+                      </li>
+                    </ol>
+                  </div>
+                </div>
+              </figure>
+
+              <div>
+                <h4 class="text-dourado-n4g font-bold text-base mb-1">
+                  3. Histórico &amp; Caixa-Preta
+                </h4>
+                <p class="text-texto-suave text-xs leading-relaxed">
+                  Linha do tempo auditável de eventos críticos com data, hora e
+                  temperatura interna sincronizados da memória local do sensor.
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section
+        aria-labelledby="titulo-recursos"
+        class="py-14 border-t border-white/5"
+      >
+        <header class="text-center mb-10">
+          <h2
+            id="titulo-recursos"
+            class="text-2xl sm:text-[1.75rem] font-bold text-white mb-3"
+          >
+            Principais Recursos do Ecossistema
+          </h2>
+          <p class="text-texto-suave max-w-[660px] mx-auto text-base">
+            Uma solução integrada entre módulo embarcado e aplicativo móvel,
+            projetada para operar silenciosamente em segundo plano durante todo
+            o trajeto.
+          </p>
+        </header>
+
+        <ul
+          class="grid grid-cols-1 md:grid-cols-3 gap-[22px] list-none p-0 m-0"
+        >
+          <li
+            class="bg-azul-card border border-white/10 rounded-2xl p-7 h-full"
+          >
+            <article aria-labelledby="recurso-1">
+              <span
+                class="w-11 h-11 rounded-[10px] bg-dourado-n4g/15 text-dourado-n4g flex items-center justify-center font-extrabold text-lg mb-4"
+                aria-hidden="true"
+              >
+                01
+              </span>
+              <h3
+                id="recurso-1"
+                class="text-lg font-bold text-dourado-n4g mb-2.5"
+              >
+                Operação 100% Passiva
+              </h3>
+              <p class="text-texto-suave text-[0.95rem]">
+                Após o primeiro pareamento, o aplicativo reconhece o veículo
+                automaticamente e inicia a proteção em segundo plano, sem exigir
+                que o motorista lembre de ativar o sistema.
+              </p>
+            </article>
+          </li>
+
+          <li
+            class="bg-azul-card border border-white/10 rounded-2xl p-7 h-full"
+          >
+            <article aria-labelledby="recurso-2">
+              <span
+                class="w-11 h-11 rounded-[10px] bg-dourado-n4g/15 text-dourado-n4g flex items-center justify-center font-extrabold text-lg mb-4"
+                aria-hidden="true"
+              >
+                02
+              </span>
+              <h3
+                id="recurso-2"
+                class="text-lg font-bold text-dourado-n4g mb-2.5"
+              >
+                Monitoramento Ambiental
+              </h3>
+              <p class="text-texto-suave text-[0.95rem]">
+                Acompanhamento contínuo das condições internas da cabine e
+                identificação de ocupação no banco traseiro, diferenciando
+                situações normais de cenários de risco térmico.
+              </p>
+            </article>
+          </li>
+
+          <li
+            class="bg-azul-card border border-white/10 rounded-2xl p-7 h-full"
+          >
+            <article aria-labelledby="recurso-3">
+              <span
+                class="w-11 h-11 rounded-[10px] bg-dourado-n4g/15 text-dourado-n4g flex items-center justify-center font-extrabold text-lg mb-4"
+                aria-hidden="true"
+              >
+                03
+              </span>
+              <h3
+                id="recurso-3"
+                class="text-lg font-bold text-dourado-n4g mb-2.5"
+              >
+                Alertas Imediatos e Histórico
+              </h3>
+              <p class="text-texto-suave text-[0.95rem]">
+                Disparo instantâneo de notificações sonoras e visuais de
+                emergência ao detectar afastamento do condutor com ocupante a
+                bordo, mantendo registro completo de ocorrências.
+              </p>
+            </article>
+          </li>
+        </ul>
+      </section>
+      <section
+        aria-labelledby="titulo-instalacao"
+        class="py-14 border-t border-white/5"
+      >
+        <header class="text-center mb-10">
+          <h2
+            id="titulo-instalacao"
+            class="text-2xl sm:text-[1.75rem] font-bold text-white mb-3"
+          >
+            Como instalar a versão de teste
+          </h2>
+          <p class="text-texto-suave max-w-[660px] mx-auto text-base">
+            Como esta versão é distribuída diretamente para demonstração e
+            avaliação acadêmica, siga os três passos abaixo no seu smartphone
+            Android:
+          </p>
+        </header>
+
+        <ol class="max-w-[720px] mx-auto flex flex-col gap-3.5 list-none p-0">
+          <li
+            class="flex items-start gap-4 bg-azul-card px-5 py-4 rounded-[14px] border border-white/5"
+          >
+            <span
+              class="min-w-[32px] h-8 rounded-full bg-verde-ativo text-azul-n4g font-extrabold flex items-center justify-center text-[0.95rem] mt-0.5"
+              aria-hidden="true"
+            >
+              1
+            </span>
+            <div>
+              <h3 class="text-white font-bold text-base mb-0.5">
+                Faça o download do instalador
+              </h3>
+              <p class="text-texto-suave text-[0.92rem]">
+                Toque no botão dourado acima (ou escaneie o QR Code) para baixar
+                o arquivo <em class="italic">never4get.apk</em> no seu aparelho.
+              </p>
+            </div>
+          </li>
+
+          <li
+            class="flex items-start gap-4 bg-azul-card px-5 py-4 rounded-[14px] border border-white/5"
+          >
+            <span
+              class="min-w-[32px] h-8 rounded-full bg-verde-ativo text-azul-n4g font-extrabold flex items-center justify-center text-[0.95rem] mt-0.5"
+              aria-hidden="true"
+            >
+              2
+            </span>
+            <div>
+              <h3 class="text-white font-bold text-base mb-0.5">
+                Autorize a instalação
+              </h3>
+              <p class="text-texto-suave text-[0.92rem]">
+                Ao abrir o arquivo baixado, caso o Android solicite permissão,
+                habilite a opção
+                <em class="italic">"Permitir desta fonte"</em>.
+              </p>
+            </div>
+          </li>
+
+          <li
+            class="flex items-start gap-4 bg-azul-card px-5 py-4 rounded-[14px] border border-white/5"
+          >
+            <span
+              class="min-w-[32px] h-8 rounded-full bg-verde-ativo text-azul-n4g font-extrabold flex items-center justify-center text-[0.95rem] mt-0.5"
+              aria-hidden="true"
+            >
+              3
+            </span>
+            <div>
+              <h3 class="text-white font-bold text-base mb-0.5">
+                Crie sua conta e explore o painel
+              </h3>
+              <p class="text-texto-suave text-[0.92rem]">
+                Cadastre seu perfil, veículo e dependentes. O aplicativo já está
+                pronto para sincronizar com o módulo N4G.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section
+        aria-labelledby="titulo-selo-academico"
+        class="py-12 border-t border-white/5"
+      >
+        <div
+          class="bg-azul-card/80 border border-dourado-n4g/25 rounded-2xl p-6 sm:p-8"
+        >
+          <div
+            class="flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+          >
+            <div class="space-y-2 max-w-[600px]">
+              <span
+                class="inline-block text-dourado-n4g text-xs font-bold uppercase tracking-widest"
+              >
+                Validação Institucional &amp; Inovação
+              </span>
+              <h2
+                id="titulo-selo-academico"
+                class="text-xl font-bold text-white"
+              >
+                Fatec São Roque &mdash; Sistemas para Internet
+              </h2>
+              <p class="text-texto-suave text-sm leading-relaxed">
+                Trabalho de Conclusão de Curso desenvolvido por
+                <strong class="text-white font-medium"
+                  >Gabriel Martins Dourado</strong
+                >
+                e
+                <strong class="text-white font-medium"
+                  >José Henrique Ferreira Barbosa</strong
+                >, alinhado aos Objetivos de Desenvolvimento Sustentável da ONU
+                e em processo de proteção junto ao INPI.
+              </p>
+            </div>
+            <ul
+              class="flex flex-wrap gap-3 list-none p-0 m-0"
+              aria-label="Selos de alinhamento institucional e propriedade intelectual"
+            >
+              <li
+                class="bg-azul-n4g border border-verde-ativo/40 rounded-xl px-4 py-3 text-left min-w-[145px]"
+              >
+                <span
+                  class="block text-verde-ativo font-extrabold text-xs uppercase tracking-wider"
+                  >ONU &bull; ODS 3</span
+                >
+                <strong class="block text-white text-sm mt-0.5"
+                  >Saúde e Bem-Estar</strong
+                >
+                <span class="block text-texto-suave text-[11px]"
+                  >Prevenção de fatalidades</span
+                >
+              </li>
+
+              <li
+                class="bg-azul-n4g border border-verde-ativo/40 rounded-xl px-4 py-3 text-left min-w-[145px]"
+              >
+                <span
+                  class="block text-verde-ativo font-extrabold text-xs uppercase tracking-wider"
+                  >ONU &bull; ODS 9</span
+                >
+                <strong class="block text-white text-sm mt-0.5"
+                  >Inovação &amp; IoT</strong
+                >
+                <span class="block text-texto-suave text-[11px]"
+                  >Segurança acessível</span
+                >
+              </li>
+
+              <li
+                class="bg-azul-n4g border border-dourado-n4g/45 rounded-xl px-4 py-3 text-left min-w-[145px]"
+              >
+                <span
+                  class="block text-dourado-n4g font-extrabold text-xs uppercase tracking-wider"
+                  >INPI &bull; PI (200)</span
+                >
+                <strong class="block text-white text-sm mt-0.5"
+                  >Patente de Invenção</strong
+                >
+                <span class="block text-texto-suave text-[11px]"
+                  >Depósito em andamento</span
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer
+      class="py-9 text-center border-t border-white/10 text-[#8294B0] text-sm"
+    >
+      <div class="max-w-[1020px] mx-auto px-6 space-y-1.5">
+        <p>
+          <strong class="text-texto-suave font-semibold"
+            >Never For Get (N4G)</strong
+          >
+          &mdash; Tecnologia aplicada à preservação de vidas.
+        </p>
+        <p>
+          Fatec São Roque &bull; São Roque, SP &bull; Conformidade com a LGPD e
+          proteção de propriedade intelectual.
+        </p>
+      </div>
+    </footer>
+
+    <script src="js/app.js" defer></script>
+  </body>
+</html>
